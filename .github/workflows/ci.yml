@@ -1,0 +1,36 @@
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# El flujo solo necesita leer el código.
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # Claves descartables: existen solo durante esta ejecución.
+      - name: Crear .env
+        run: |
+          sed -e "s/^DJANGO_SECRET_KEY=$/&$(openssl rand -hex 32)/" \
+              -e "s/^POSTGRES_PASSWORD=$/&$(openssl rand -hex 32)/" \
+              .env.example > .env
+
+      - name: Construir la imagen
+        run: docker compose build api
+
+      - name: Estilo
+        run: |
+          docker compose run --rm --no-deps api ruff check --no-cache .
+          docker compose run --rm --no-deps api ruff format --check --no-cache .
+
+      # depends_on levanta PostgreSQL y espera a que acepte conexiones.
+      - name: Pruebas con PostgreSQL
+        run: docker compose run --rm api pytest -p no:cacheprovider

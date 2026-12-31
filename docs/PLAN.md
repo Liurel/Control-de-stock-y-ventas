@@ -29,7 +29,7 @@ El dueño crea las etiquetas dentro de tres tipos fijos: **A, tipo de producto**
   Listo cuando: los documentos están en `main`, sin reescribir la historia ni subir ningún `.env`.
 - [x] **1. Entorno local.** Docker Compose con PostgreSQL, proyecto Django, `.env.example` y la ruta `/api/health/`.
   Listo cuando: `docker compose up -d` responde en `localhost`, la ruta comprueba la conexión con la base, pasa una prueba y los contenedores vuelven solos al reabrir Docker Desktop.
-- [ ] **2. Pruebas automáticas.** GitHub Actions corre estilo y pruebas con PostgreSQL en cada pull request y en `main`.
+- [x] **2. Pruebas automáticas.** GitHub Actions corre estilo y pruebas con PostgreSQL en cada pull request y en `main`.
   Listo cuando: hay una ejecución en verde y una rota a propósito que falla.
 - [ ] **3. Usuarios y roles.** Modelo de usuario propio, inicio y cierre de sesión, permisos `owner` y `seller`.
   Listo cuando: las pruebas muestran que una ruta de dueño rechaza a `seller` y a quien no inició sesión.

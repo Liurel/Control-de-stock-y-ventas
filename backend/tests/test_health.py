@@ -10,6 +10,7 @@ def test_health_ok_with_database(client):
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+    assert response["X-Frame-Options"] == "DENY"
 
 
 def test_health_reports_database_down_without_details(client):
