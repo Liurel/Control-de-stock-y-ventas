@@ -2,8 +2,8 @@
 
 Última actualización: 31/12/2026
 
-- **Paso actual:** 1, entorno local. Código escrito en `feat/entorno-local`, falta probarlo con Docker.
-- **Hecho:** paso 0. Repositorio conectado a `Liurel/Control-de-stock-y-ventas`, con plan, reglas, decisiones y modelo de datos definidos con Uriel.
-- **A medias:** paso 1. Pasan el estilo, `manage.py check`, la validación de `compose.yaml` y la prueba con la base caída. La prueba con base real no se pudo correr.
-- **Próximo paso:** instalar WSL, reiniciar, abrir Docker Desktop y comprobar que el motor responde. Después, crear `.env`, levantar con `docker compose up -d --build`, correr las pruebas y comprobar que los contenedores vuelven solos al reabrir Docker Desktop.
-- **Problemas abiertos:** Docker Desktop está instalado, pero su motor no responde y falta instalar WSL. Las preguntas de entrevista del paso 0 están pendientes en `docs/APRENDIZAJE.md`. En el paso 10 hay que comprobar que la dirección del túnel gratuito se pueda registrar sola en Meta.
+- **Paso actual:** 1, entorno local, terminado en `feat/entorno-local`. Falta el pull request hacia `main`.
+- **Hecho:** paso 0 (plan, reglas, decisiones y modelo de datos) y paso 1 (Docker Compose con PostgreSQL, Django y `/api/health/`). Pasan las 2 pruebas, el estilo y `manage.py check`, y los contenedores volvieron solos al reiniciar Docker Desktop.
+- **A medias:** nada.
+- **Próximo paso:** subir la rama y abrir el pull request del paso 1. Después, paso 2: pruebas automáticas con GitHub Actions.
+- **Problemas abiertos:** quedan pendientes las preguntas de entrevista del paso 0 en `docs/APRENDIZAJE.md`. En el paso 10 hay que comprobar que la dirección del túnel gratuito se pueda registrar sola en Meta.
