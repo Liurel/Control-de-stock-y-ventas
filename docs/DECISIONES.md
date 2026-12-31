@@ -83,3 +83,9 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: dividir por el precio de venta (margen) o por el de compra (recargo).
 - Elegimos, y por qué: por el de compra, que es como lo piensa el dueño: de 200 a 250 se gana 50, un 25 %.
 - Qué perdemos con esta elección: no es el margen que usan otros informes, así que en pantalla se aclara "sobre el costo".
+
+**2026-12-31: gunicorn también para desarrollar**
+- Problema: al reabrir Docker Desktop, la aplicación puede arrancar antes que la base.
+- Opciones: `runserver`, que consulta la base al iniciar, o gunicorn, que no la consulta.
+- Elegimos, y por qué: gunicorn con `--reload`. Arranca aunque la base tarde y se usa lo mismo para desarrollar que a diario.
+- Qué perdemos con esta elección: no sirve solo los archivos estáticos del administrador; se resuelve cuando se agregue.
