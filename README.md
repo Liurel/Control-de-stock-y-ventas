@@ -2,7 +2,7 @@
 
 Aplicación para que el dueño de un comercio chico administre productos, stock, clientes y ventas, vea sus métricas y consulte el stock por WhatsApp. Corre en su computadora, arranca con Windows y se abre desde un ícono del escritorio.
 
-> En desarrollo: por ahora hay diseño y plan, todavía no hay código. El avance está en [docs/PLAN.md](docs/PLAN.md).
+> En desarrollo: por ahora está armado el entorno local, todavía no hay funciones de stock ni ventas. El avance está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Qué va a hacer
 
@@ -49,6 +49,31 @@ flowchart LR
 ```
 
 El túnel llega únicamente al servicio `webhook`, que no tiene cargadas las rutas del panel, del resto de la API ni del administrador. El porqué está en [docs/DECISIONES.md](docs/DECISIONES.md).
+
+## Levantar el entorno de desarrollo
+
+Hace falta Docker Desktop. En PowerShell, desde la carpeta del proyecto:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env   # completar DJANGO_SECRET_KEY y POSTGRES_PASSWORD
+docker compose up -d --build
+curl.exe http://localhost:8000/api/health/
+```
+
+Para generar cada clave (solo letras y números, sin caracteres que Compose interprete):
+
+```powershell
+[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+```
+
+Pruebas y estilo:
+
+```powershell
+docker compose exec api pytest -p no:cacheprovider
+docker compose exec api ruff check --no-cache .
+docker compose exec api ruff format --check --no-cache .
+```
 
 ## Tecnologías
 

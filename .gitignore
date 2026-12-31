@@ -1,6 +1,7 @@
 # Entorno y claves
 .env
-.env.local
+.env.*
+!.env.example
 .claude/settings.local.json
 CLAUDE.local.md
 
@@ -25,3 +26,10 @@ dist/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Datos y copias de la base
+/backups/
+*.dump
+*.sql
+*.sql.gz
+*.sqlite3
