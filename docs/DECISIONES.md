@@ -95,3 +95,9 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: instalar Python en el ejecutor y declarar PostgreSQL como servicio del flujo, o usar `compose.yaml`.
 - Elegimos, y por qué: `compose.yaml`. Las versiones de Python y PostgreSQL se escriben una sola vez y también se prueba que la imagen se construya desde cero.
 - Qué perdemos con esta elección: construir la imagen en cada ejecución es más lento.
+
+**2026-12-31: imagen de Python basada en Alpine**
+- Problema: el análisis de la imagen de la API marcaba 250 avisos en paquetes del sistema que no usamos.
+- Opciones: seguir con `slim` (Debian) o pasar a `alpine`.
+- Elegimos, y por qué: Alpine con `apk upgrade`. Trae menos paquetes: quedaron 30 avisos, ninguno crítico, y la imagen pasó de 315 a 214 MB.
+- Qué perdemos con esta elección: usa otra biblioteca de C (musl), así que una dependencia sin versión compilada para Alpine habría que compilarla.

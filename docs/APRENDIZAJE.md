@@ -10,6 +10,12 @@ Paso 0:
 2. ¿Por qué eliminar una venta no borra la fila de la base?
 3. ¿Por qué el webhook corre en un servicio separado del resto de la API?
 
+Paso 2:
+
+1. ¿Por qué hicimos una ejecución que falla a propósito, si las pruebas ya daban verde?
+2. ¿Por qué el flujo genera sus propias claves en vez de usar las de tu `.env`?
+3. ¿Por qué las pruebas corren contra PostgreSQL y no contra SQLite, que es más rápido?
+
 ## Respondidas
 
 Paso 1:
