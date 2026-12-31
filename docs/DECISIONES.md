@@ -89,3 +89,9 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: `runserver`, que consulta la base al iniciar, o gunicorn, que no la consulta.
 - Elegimos, y por qué: gunicorn con `--reload`. Arranca aunque la base tarde y se usa lo mismo para desarrollar que a diario.
 - Qué perdemos con esta elección: no sirve solo los archivos estáticos del administrador; se resuelve cuando se agregue.
+
+**2026-12-31: Docker Compose también en las pruebas automáticas**
+- Problema: que GitHub Actions pruebe lo mismo que se usa en la computadora.
+- Opciones: instalar Python en el ejecutor y declarar PostgreSQL como servicio del flujo, o usar `compose.yaml`.
+- Elegimos, y por qué: `compose.yaml`. Las versiones de Python y PostgreSQL se escriben una sola vez y también se prueba que la imagen se construya desde cero.
+- Qué perdemos con esta elección: construir la imagen en cada ejecución es más lento.
