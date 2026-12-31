@@ -15,11 +15,6 @@ Paso 2:
 1. ¿Por qué el flujo genera sus propias claves en vez de usar las de tu `.env`?
 2. ¿Por qué las pruebas corren contra PostgreSQL y no contra SQLite, que es más rápido?
 
-Paso 3:
-
-1. ¿Por qué usamos una sesión con cookie en vez de guardar un JWT en el navegador?
-2. ¿Por qué el inicio de sesión fallido responde siempre lo mismo, sin decir si el email existe?
-
 ## Respondidas
 
 Paso 1:
@@ -47,3 +42,11 @@ Paso 3:
 **¿Qué diferencia hay entre responder 401 y 403, y cuándo devuelve cada uno esta API?**
 
 401 indica que no estás autenticado y 403 significa que estás autenticado pero no tenés permisos para esa acción. En esta API, pedir la lista de usuarios sin sesión da 401 y pedirla como `seller` da 403. También da 403 un pedido sin el token CSRF, aunque ahí el problema no es el rol: se distingue por `code`.
+
+**¿Por qué usamos una sesión con cookie en vez de guardar un JWT en el navegador?**
+
+Porque da revocación inmediata, menos exposición ante XSS y simplicidad operativa. Con una sesión en el servidor, si borrás el registro se corta el acceso en el momento; con un JWT, el token sigue siendo válido hasta que vence, salvo que se agregue una lista de tokens anulados. La cookie es `HttpOnly`: un script malicioso no puede leerla ni llevársela, aunque sí podría hacer pedidos mientras la página está abierta. El costo es que hay que protegerse de CSRF y consultar la sesión en la base en cada pedido.
+
+**¿Por qué el inicio de sesión fallido responde siempre lo mismo, sin decir si el email existe?**
+
+Para evitar la enumeración de usuarios: que un atacante descubra qué correos están registrados en mi aplicación. Con esa lista podría probar contraseñas filtradas de otros sitios o mandar correos engañosos. Por eso responden igual un email inexistente, una contraseña incorrecta y un usuario desactivado, y además hay un límite de intentos por minuto.
