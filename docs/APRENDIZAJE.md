@@ -12,9 +12,8 @@ Paso 0:
 
 Paso 2:
 
-1. ¿Por qué hicimos una ejecución que falla a propósito, si las pruebas ya daban verde?
-2. ¿Por qué el flujo genera sus propias claves en vez de usar las de tu `.env`?
-3. ¿Por qué las pruebas corren contra PostgreSQL y no contra SQLite, que es más rápido?
+1. ¿Por qué el flujo genera sus propias claves en vez de usar las de tu `.env`?
+2. ¿Por qué las pruebas corren contra PostgreSQL y no contra SQLite, que es más rápido?
 
 ## Respondidas
 
@@ -31,3 +30,23 @@ PostgreSQL no publica ningún puerto porque solo mi backend necesita leer y escr
 **¿Por qué todavía no se corrieron las migraciones de usuarios de Django?**
 
 Porque se debe definir y registrar el modelo de usuario propio (`AUTH_USER_MODEL`) antes de ejecutar la primera migración, que crea las tablas de autenticación, el historial de administración y las relaciones con usuarios. Si se cambia después, esas claves foráneas ya apuntan a la tabla `auth_user` original y hay que corregir la base y las migraciones a mano.
+
+Paso 2:
+
+**¿Por qué hicimos una ejecución que falla a propósito, si las pruebas ya daban verde?**
+
+Para verificar que el verde no sea un falso negativo, es decir, que el flujo no apruebe cuando hay un error. También permite comprobar que, si algo falla en el futuro, el informe muestre información clara y útil para diagnosticar el problema rápido.
+
+Paso 3:
+
+**¿Qué diferencia hay entre responder 401 y 403, y cuándo devuelve cada uno esta API?**
+
+401 indica que no estás autenticado y 403 significa que estás autenticado pero no tenés permisos para esa acción. En esta API, pedir la lista de usuarios sin sesión da 401 y pedirla como `seller` da 403. También da 403 un pedido sin el token CSRF, aunque ahí el problema no es el rol: se distingue por `code`.
+
+**¿Por qué usamos una sesión con cookie en vez de guardar un JWT en el navegador?**
+
+Porque da revocación inmediata, menos exposición ante XSS y simplicidad operativa. Con una sesión en el servidor, si borrás el registro se corta el acceso en el momento; con un JWT, el token sigue siendo válido hasta que vence, salvo que se agregue una lista de tokens anulados. La cookie es `HttpOnly`: un script malicioso no puede leerla ni llevársela, aunque sí podría hacer pedidos mientras la página está abierta. El costo es que hay que protegerse de CSRF y consultar la sesión en la base en cada pedido.
+
+**¿Por qué el inicio de sesión fallido responde siempre lo mismo, sin decir si el email existe?**
+
+Para evitar la enumeración de usuarios: que un atacante descubra qué correos están registrados en mi aplicación. Con esa lista podría probar contraseñas filtradas de otros sitios o mandar correos engañosos. Por eso responden igual un email inexistente, una contraseña incorrecta y un usuario desactivado, y además hay un límite de intentos por minuto.

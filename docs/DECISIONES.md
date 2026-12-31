@@ -101,3 +101,15 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: seguir con `slim` (Debian) o pasar a `alpine`.
 - Elegimos, y por qué: Alpine con `apk upgrade`. Trae menos paquetes: quedaron 30 avisos, ninguno crítico, y la imagen pasó de 315 a 214 MB.
 - Qué perdemos con esta elección: usa otra biblioteca de C (musl), así que una dependencia sin versión compilada para Alpine habría que compilarla.
+
+**2026-12-31: sesión con cookie en vez de JWT**
+- Problema: cómo recuerda la API quién inició sesión.
+- Opciones: sesión guardada en la base con una cookie, o un token JWT guardado en el navegador.
+- Elegimos, y por qué: la sesión. JavaScript no puede leer la cookie, y al salir o desactivar a alguien el acceso se corta en el momento.
+- Qué perdemos con esta elección: hay que proteger los formularios con CSRF, y cada pedido consulta la sesión en la base.
+
+**2026-12-31: usuario propio sin el administrador de Django**
+- Problema: hacen falta email y dos roles, no los grupos ni permisos finos de Django.
+- Opciones: `AbstractUser`, que trae campos y grupos que no usamos, o `AbstractBaseUser` con los campos justos.
+- Elegimos, y por qué: `AbstractBaseUser`. La tabla queda como en el plan y no hay un panel extra para proteger.
+- Qué perdemos con esta elección: si más adelante se quiere el administrador, hay que agregar esos campos con una migración.
