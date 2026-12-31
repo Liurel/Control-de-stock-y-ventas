@@ -2,7 +2,7 @@
 
 Aplicación para que el dueño de un comercio chico administre productos, stock, clientes y ventas, vea sus métricas y consulte el stock por WhatsApp. Corre en su computadora, arranca con Windows y se abre desde un ícono del escritorio.
 
-> En desarrollo: por ahora está armado el entorno local, todavía no hay funciones de stock ni ventas. El avance está en [docs/PLAN.md](docs/PLAN.md).
+> En desarrollo: por ahora están el entorno local, las pruebas automáticas y los usuarios con sus roles; todavía no hay funciones de stock ni ventas. El avance está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Qué va a hacer
 
@@ -58,6 +58,8 @@ Hace falta Docker Desktop. En PowerShell, desde la carpeta del proyecto:
 Copy-Item .env.example .env
 notepad .env   # completar DJANGO_SECRET_KEY y POSTGRES_PASSWORD
 docker compose up -d --build
+docker compose exec api python manage.py migrate
+docker compose exec api python manage.py createsuperuser   # crea al dueño
 curl.exe http://localhost:8000/api/health/
 ```
 
