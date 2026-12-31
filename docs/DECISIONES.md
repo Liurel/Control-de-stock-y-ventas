@@ -45,5 +45,41 @@ Una entrada por decisión. Las más interesantes pasan al README.
 **2026-12-31: motor del chatbot separado de WhatsApp**
 - Problema: probar sin cuenta de Meta y poder sumar IA más adelante.
 - Opciones: responder dentro del webhook o separar el motor, que recibe texto y rol y devuelve texto.
-- Elegimos, y por qué: separarlo. El simulador, las pruebas y WhatsApp usan el mismo motor. Las consultas de cliente no leen costos ni cantidades, en lugar de ocultarlos al final.
+- Elegimos, y por qué: separarlo. El simulador, las pruebas y WhatsApp usan el mismo motor.
 - Qué perdemos con esta elección: una capa más para explicar.
+
+**2026-12-31: usar el último precio de compra**
+- Problema: qué costo tiene un producto cuando entra mercadería a otro precio.
+- Opciones: último precio, promedio ponderado o costo por lote.
+- Elegimos, y por qué: el último. Es simple y muestra cuánto cuesta reponer hoy.
+- Qué perdemos con esta elección: si queda stock comprado a otro precio, la ganancia no es exacta. Se retoma después del paso 12.
+
+**2026-12-31: chatbot solo para el dueño**
+- Problema: quién puede usarlo y dónde se administra ese permiso.
+- Opciones: atender también a clientes, números fijos en `.env` o números administrados desde la aplicación.
+- Elegimos, y por qué: solo números autorizados desde Opciones. Se cambian sin reiniciar, y un desconocido no recibe ninguna respuesta.
+- Qué perdemos con esta elección: los clientes no pueden consultar por WhatsApp. Con el número de prueba, Meta también exige verificar cada destinatario en su panel y admite hasta cinco.
+
+**2026-12-31: eliminar oculta, no borra**
+- Problema: hay que poder eliminar ventas canceladas, productos y clientes, pero borrar filas dejaría movimientos de stock sin explicación y rompería métricas viejas.
+- Opciones: borrar todo, impedir el borrado u ocultarlo.
+- Elegimos, y por qué: pedir confirmación y ocultarlo. Desaparece del uso diario y la historia queda intacta. Al eliminar una venta, además, vuelve el stock y deja de sumar en las métricas.
+- Qué perdemos con esta elección: los datos siguen en la base.
+
+**2026-12-31: ícono que abre el navegador en modo aplicación**
+- Problema: abrir el sistema desde el escritorio, sin terminal.
+- Opciones: Electron o un acceso directo que abre Edge o Chrome en una ventana propia.
+- Elegimos, y por qué: el acceso directo. Se ve como un programa y no agrega otra aplicación para mantener.
+- Qué perdemos con esta elección: depende de tener uno de esos navegadores, y Docker tarda en arrancar después de iniciar sesión.
+
+**2026-12-31: túnel temporal que se registra solo**
+- Problema: el chatbot tiene que volver después de cada reinicio, pero el túnel gratuito cambia de dirección cada vez.
+- Opciones: comprar un dominio y usar un túnel con nombre, o registrar la dirección nueva en Meta por API en cada arranque.
+- Elegimos, y por qué: registrarla en cada arranque, porque no tiene costo. Se comprueba en el paso 10; si falla, se pasa al dominio.
+- Qué perdemos con esta elección: Cloudflare ofrece el túnel temporal para pruebas y desarrollo, sin garantía de funcionamiento.
+
+**2026-12-31: porcentaje de ganancia sobre el precio de compra**
+- Problema: la misma ganancia da porcentajes distintos según contra qué se compare.
+- Opciones: dividir por el precio de venta (margen) o por el de compra (recargo).
+- Elegimos, y por qué: por el de compra, que es como lo piensa el dueño: de 200 a 250 se gana 50, un 25 %.
+- Qué perdemos con esta elección: no es el margen que usan otros informes, así que en pantalla se aclara "sobre el costo".

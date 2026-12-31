@@ -1,28 +1,30 @@
 # Control de stock y ventas
 
-Aplicación web para que un comercio chico administre productos, stock y ventas, vea sus métricas y responda consultas por WhatsApp. Corre en la computadora del comercio.
+Aplicación para que el dueño de un comercio chico administre productos, stock, clientes y ventas, vea sus métricas y consulte el stock por WhatsApp. Corre en su computadora, arranca con Windows y se abre desde un ícono del escritorio.
 
 > En desarrollo: por ahora hay diseño y plan, todavía no hay código. El avance está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Qué va a hacer
 
-- Productos con precio de compra, precio de venta, margen, stock mínimo e ingresos de mercadería.
-- Ventas con varios productos y anulación, sin stock negativo aunque haya dos ventas simultáneas.
-- Métricas por día, semana, mes, año o rango de fechas, comparadas con el período anterior.
-- Chatbot de WhatsApp: los clientes consultan precio y disponibilidad; el dueño, stock y métricas.
+- Productos con etiquetas de tipo, características y color, precio de compra, precio de venta, ganancia en pesos y en porcentaje, stock, ingresos de mercadería y ajustes con motivo.
+- Clientes con sus datos, cantidad de compras y productos que llevaron.
+- Ventas con varios productos y cliente opcional, que se pueden eliminar por cancelación o reembolso, sin stock negativo aunque haya dos ventas simultáneas.
+- Métricas por día, semana, mes, año o rango de fechas, con gráficos por cliente, etiqueta y producto.
+- Modo claro y oscuro.
+- Chatbot de WhatsApp para el dueño: consulta stock y métricas desde números autorizados en la aplicación.
 
 ## Arquitectura prevista
 
 ```mermaid
 flowchart LR
     subgraph internet[Internet]
-        phone[WhatsApp del cliente o dueño]
+        phone[WhatsApp del dueño]
         meta[Cloud API de Meta]
         edge[Cloudflare]
     end
 
     subgraph pc[Computadora del comercio]
-        browser[Navegador]
+        browser[Ícono del escritorio: ventana de la aplicación]
         subgraph docker[Docker Compose]
             web[web: React y proxy]
             api[api: Django REST]
