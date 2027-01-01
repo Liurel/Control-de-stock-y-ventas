@@ -15,6 +15,11 @@ Paso 2:
 1. ¿Por qué el flujo genera sus propias claves en vez de usar las de tu `.env`?
 2. ¿Por qué las pruebas corren contra PostgreSQL y no contra SQLite, que es más rápido?
 
+Paso 4:
+
+1. Si `services.py` ya controla que el stock no quede negativo, ¿para qué sirve la restricción `CHECK` en la base?
+2. ¿Por qué `seller` tiene su propio serializador en vez de ocultar el costo en la pantalla?
+
 ## Respondidas
 
 Paso 1:
@@ -50,3 +55,9 @@ Porque da revocación inmediata, menos exposición ante XSS y simplicidad operat
 **¿Por qué el inicio de sesión fallido responde siempre lo mismo, sin decir si el email existe?**
 
 Para evitar la enumeración de usuarios: que un atacante descubra qué correos están registrados en mi aplicación. Con esa lista podría probar contraseñas filtradas de otros sitios o mandar correos engañosos. Por eso responden igual un email inexistente, una contraseña incorrecta y un usuario desactivado, y además hay un límite de intentos por minuto.
+
+Paso 4:
+
+**¿Qué puede pasar si dos ingresos del mismo producto se cargan a la vez y no bloqueamos la fila?**
+
+Se genera una condición de carrera que suele terminar en una actualización perdida: el stock final puede quedar menor que el real porque una escritura pisa a la otra. Por ejemplo, con stock 10, dos ingresos de 5 leen 10 y los dos guardan 15, cuando tendría que quedar 20. Con `select_for_update`, el segundo espera a que termine el primero, lee 15 y guarda 20.

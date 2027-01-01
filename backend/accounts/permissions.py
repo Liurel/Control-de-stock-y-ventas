@@ -1,4 +1,4 @@
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import SAFE_METHODS, IsAuthenticated
 
 from accounts.models import User
 
@@ -6,3 +6,10 @@ from accounts.models import User
 class IsOwner(IsAuthenticated):
     def has_permission(self, request, view):
         return super().has_permission(request, view) and request.user.role == User.Role.OWNER
+
+
+class IsOwnerOrReadOnly(IsAuthenticated):
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return super().has_permission(request, view)
+        return IsOwner().has_permission(request, view)
