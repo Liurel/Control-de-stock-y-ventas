@@ -1,27 +1,17 @@
 import pytest
+from conftest import PASSWORD
 from django.core.cache import cache
 from django.db import IntegrityError
 from django.test import Client
 
 from accounts.models import User
 
-PASSWORD = "clave-ficticia-2026"
 pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture(autouse=True)
 def reset_throttle():
     cache.clear()
-
-
-@pytest.fixture
-def owner():
-    return User.objects.create_superuser("duena@example.com", "Dueña", PASSWORD)
-
-
-@pytest.fixture
-def seller():
-    return User.objects.create_user("vendedor@example.com", "Vendedor", PASSWORD, "seller")
 
 
 def post(client, url, data=None, **extra):

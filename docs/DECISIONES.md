@@ -113,3 +113,15 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: `AbstractUser`, que trae campos y grupos que no usamos, o `AbstractBaseUser` con los campos justos.
 - Elegimos, y por qué: `AbstractBaseUser`. La tabla queda como en el plan y no hay un panel extra para proteger.
 - Qué perdemos con esta elección: si más adelante se quiere el administrador, hay que agregar esos campos con una migración.
+
+**2026-12-31: el stock se guarda y además tiene historial**
+- Problema: saber cuánto hay ahora y por qué.
+- Opciones: calcular el stock sumando movimientos cada vez, guardar solo el número o guardar las dos cosas.
+- Elegimos, y por qué: las dos, en la misma transacción. Leer el stock es rápido, la base impide que sea negativo y el historial explica cada cambio.
+- Qué perdemos con esta elección: el dato está repetido. Por eso el stock solo cambia en `catalog/services.py`, y las pruebas comprueban que la suma coincida.
+
+**2026-12-31: una respuesta distinta para cada rol**
+- Problema: `seller` nunca puede recibir costos ni ganancias.
+- Opciones: ocultarlos en la pantalla, borrar campos de la respuesta o tener dos serializadores.
+- Elegimos, y por qué: dos serializadores. El de `seller` enumera lo permitido, así que un campo nuevo queda oculto salvo que alguien lo agregue ahí.
+- Qué perdemos con esta elección: hay dos clases para mantener.

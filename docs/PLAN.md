@@ -33,7 +33,7 @@ El dueño crea las etiquetas dentro de tres tipos fijos: **A, tipo de producto**
   Listo cuando: hay una ejecución en verde y una rota a propósito que falla.
 - [x] **3. Usuarios y roles.** Modelo de usuario propio, inicio y cierre de sesión, permisos `owner` y `seller`.
   Listo cuando: las pruebas muestran que una ruta de dueño rechaza a `seller` y a quien no inició sesión.
-- [ ] **4. Productos y stock.** Productos, etiquetas de tres tipos, ganancia, productos por reponer, ingresos de mercadería y ajustes con motivo.
+- [x] **4. Productos y stock.** Productos, etiquetas de tres tipos, ganancia, productos por reponer, ingresos de mercadería y ajustes con motivo.
   Listo cuando: cada cambio de stock deja un movimiento; un ingreso actualiza el precio de compra; solo `owner` ajusta stock; vender por debajo del costo avisa sin bloquear; y una prueba comprueba que `seller` no recibe precio de compra ni ganancia en ninguna respuesta.
 - [ ] **5. Clientes y ventas.** Clientes, venta con varios productos y cliente opcional, eliminación de ventas y prueba de venta simultánea.
   Listo cuando: si un producto no alcanza no se guarda nada; eliminar dos veces la misma venta devuelve el stock una sola vez; las compras de un cliente no cuentan las eliminadas; y con dos ventas a la vez de la última unidad una se registra, la otra recibe un error claro y la prueba falla si se quita el bloqueo.
