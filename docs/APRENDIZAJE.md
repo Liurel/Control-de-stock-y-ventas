@@ -21,8 +21,11 @@ Paso 4:
 
 Paso 5:
 
-1. ¿Por qué bloqueamos los productos siempre ordenados por `id`?
-2. ¿Cómo garantizamos que eliminar dos veces la misma venta devuelva el stock una sola vez?
+1. ¿Cómo garantizamos que eliminar dos veces la misma venta devuelva el stock una sola vez?
+
+Paso 6:
+
+1. ¿Por qué el dinero no se maneja con `float`?
 
 ## Respondidas
 
@@ -75,3 +78,17 @@ Paso 5:
 **Dos personas venden a la vez la última unidad. ¿Qué hace el sistema, paso a paso?**
 
 El sistema serializa las dos transacciones sobre la misma fila del producto: una completa la venta y deja el stock en 0, y la otra se rechaza sin descontar ni dejar registros a medias. Paso a paso: la primera bloquea la fila con `select_for_update`; la segunda espera; la primera guarda y libera el bloqueo; la segunda lee stock 0, recibe el error `insufficient_stock` (409) y su transacción se deshace.
+
+**¿Por qué bloqueamos los productos siempre ordenados por `id`?**
+
+Para evitar interbloqueos cuando varias transacciones modifican varios de los mismos productos al mismo tiempo en distinto orden. Por ejemplo, una venta bloquea A y espera B mientras otra bloqueó B y espera A: ninguna puede terminar. Si las dos piden siempre primero A, la segunda espera al principio y no se cruzan.
+
+Paso 6:
+
+**Una venta se hizo el 30/11 a las 23:59 en Argentina y la base la guarda como 1/12. ¿En qué mes cuenta y cómo lo resolvemos?**
+
+Cuenta en noviembre, aunque en la base esté guardada como 1/12 02:59 en UTC. Guardar en UTC es correcto porque representa el instante exacto; el error aparece cuando agrupás o filtrás por mes usando la fecha UTC cruda en vez del día calendario local. Lo resolvemos convirtiendo la medianoche argentina a UTC para filtrar (noviembre termina el 1/12 a las 03:00 UTC) y agrupando con la zona horaria de Argentina.
+
+**¿Por qué el porcentaje de ganancia del mes no es el promedio de los porcentajes de cada venta?**
+
+Porque cada venta mueve un monto distinto de dinero. Promediar porcentajes le da el mismo peso a una venta chica que a una grande y distorsiona cuánto se ganó en realidad. Por eso se divide la ganancia total por el costo total. Por ejemplo, una venta con costo 10 y ganancia 10 (100 %) y otra con costo 1000 y ganancia 100 (10 %) promedian 55 %, pero en realidad se ganaron 110 sobre 1010: 10,9 %.

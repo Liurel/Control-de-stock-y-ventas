@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
@@ -6,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import IsOwner, is_owner
+from config.dates import day_start
 from config.validation import validated
 from sales import services
 from sales.models import Customer, Sale, SaleItem
@@ -119,6 +122,10 @@ class SaleListView(generics.ListAPIView):
         sales = completed_sales()
         if "customer" in filters:
             sales = sales.filter(customer=filters["customer"])
+        if "start" in filters:
+            sales = sales.filter(created_at__gte=day_start(filters["start"]))
+        if "end" in filters:  # El último día entra completo.
+            sales = sales.filter(created_at__lt=day_start(filters["end"]) + timedelta(days=1))
         return sales
 
     def post(self, request):

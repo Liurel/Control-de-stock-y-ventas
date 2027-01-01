@@ -2,7 +2,7 @@
 
 Aplicación para que el dueño de un comercio chico administre productos, stock, clientes y ventas, vea sus métricas y consulte el stock por WhatsApp. Corre en su computadora, arranca con Windows y se abre desde un ícono del escritorio.
 
-> En desarrollo: por ahora están el entorno local, las pruebas automáticas y los usuarios con sus roles y la API de productos, stock, clientes y ventas; todavía no hay métricas ni pantallas. El avance está en [docs/PLAN.md](docs/PLAN.md).
+> En desarrollo: por ahora están el entorno local, las pruebas automáticas y los usuarios con sus roles y la API de productos, stock, clientes, ventas y métricas; todavía no hay pantallas. El avance está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Qué va a hacer
 

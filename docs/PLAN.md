@@ -37,7 +37,7 @@ El dueño crea las etiquetas dentro de tres tipos fijos: **A, tipo de producto**
   Listo cuando: cada cambio de stock deja un movimiento; un ingreso actualiza el precio de compra; solo `owner` ajusta stock; vender por debajo del costo avisa sin bloquear; y una prueba comprueba que `seller` no recibe precio de compra ni ganancia en ninguna respuesta.
 - [x] **5. Clientes y ventas.** Clientes, venta con varios productos y cliente opcional, eliminación de ventas y prueba de venta simultánea.
   Listo cuando: si un producto no alcanza no se guarda nada; eliminar dos veces la misma venta devuelve el stock una sola vez; las compras de un cliente no cuentan las eliminadas; y con dos ventas a la vez de la última unidad una se registra, la otra recibe un error claro y la prueba falla si se quita el bloqueo.
-- [ ] **6. Métricas.** Día, semana, mes, año y rango, con comparación, evolución y agrupación por cliente, etiqueta y producto.
+- [x] **6. Métricas.** Día, semana, mes, año y rango, con comparación, evolución y agrupación por cliente, etiqueta y producto.
   Listo cuando: los totales coinciden con un caso calculado a mano que incluye una venta eliminada, un cambio de precio, un producto con dos etiquetas y ventas cerca de la medianoche argentina.
 - [ ] **7. Base visual, productos y opciones.** React con TypeScript, ingreso, rutas protegidas, modo claro y oscuro, vista Productos y etiquetas.
   Listo cuando: Uriel aprobó un boceto antes de programar, y se puede cargar un producto y su mercadería con teclado y en una pantalla de celular, en los dos modos y con estados de carga y error.
@@ -59,7 +59,7 @@ El dueño crea las etiquetas dentro de tres tipos fijos: **A, tipo de producto**
 - **Porcentaje de ganancia:** ganancia ÷ precio de compra. Comprar a $200 y vender a $250 da "$50 - 25 %". Por período se divide la ganancia total por el costo total de lo vendido. Si el costo es cero, no se muestra.
 - **Ticket promedio:** facturación ÷ cantidad de ventas.
 - **Fecha:** cuenta la fecha de la venta en `America/Argentina/Buenos_Aires`. Eliminar una venta la quita del período en que se hizo.
-- **Período anterior:** si el actual está en curso, se compara con el mismo tramo del anterior (del 1 al 10 contra del 1 al 10). Un rango libre se compara con la misma cantidad de días inmediatamente anteriores.
+- **Período anterior:** si el actual está en curso, se compara con el mismo tramo del anterior (del 1 al 10 contra del 1 al 10). El día de hoy se compara con ayer hasta la misma hora. Un rango libre se compara con la misma cantidad de días inmediatamente anteriores.
 - **Por cliente:** las ventas sin cliente se agrupan como "Sin identificar".
 - **Por etiqueta:** se elige un tipo (A, B o C) y se usan las etiquetas actuales del producto. Si tiene dos del mismo tipo, suma en ambas; por eso se muestra en barras y no como partes de un total.
 
