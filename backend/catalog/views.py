@@ -4,8 +4,7 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts.models import User
-from accounts.permissions import IsOwner, IsOwnerOrReadOnly
+from accounts.permissions import IsOwner, IsOwnerOrReadOnly, is_owner
 from catalog import services
 from catalog.models import Product, StockMovement, Tag
 from catalog.serializers import (
@@ -19,16 +18,7 @@ from catalog.serializers import (
     SellerProductSerializer,
     TagSerializer,
 )
-
-
-def is_owner(request):
-    return request.user.role == User.Role.OWNER
-
-
-def validated(serializer_class, data, **kwargs):
-    serializer = serializer_class(data=data, **kwargs)
-    serializer.is_valid(raise_exception=True)
-    return serializer.validated_data
+from config.validation import validated
 
 
 class TagListView(generics.ListCreateAPIView):

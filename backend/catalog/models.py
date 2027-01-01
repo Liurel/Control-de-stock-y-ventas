@@ -111,12 +111,17 @@ class StockMovement(models.Model):
         DAMAGE = "damage", "Rotura"
         LOSS = "loss", "Pérdida"
         COUNT = "count", "Conteo"
+        SALE = "sale", "Venta"
+        VOID = "void", "Venta eliminada"
 
     product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="movements")
     quantity = models.IntegerField()
     reason = models.CharField(max_length=10, choices=Reason)
     note = models.CharField(max_length=200, blank=True)
     entry = models.OneToOneField(StockEntry, on_delete=models.PROTECT, null=True, blank=True)
+    sale = models.ForeignKey(
+        "sales.Sale", on_delete=models.PROTECT, null=True, blank=True, related_name="movements"
+    )
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -126,7 +131,9 @@ class StockMovement(models.Model):
         constraints = [
             models.CheckConstraint(condition=~Q(quantity=0), name="stock_movement_not_zero"),
             models.CheckConstraint(
-                condition=Q(reason__in=["initial", "entry", "damage", "loss", "count"]),
+                condition=Q(
+                    reason__in=["initial", "entry", "damage", "loss", "count", "sale", "void"]
+                ),
                 name="stock_movement_reason_valid",
             ),
         ]

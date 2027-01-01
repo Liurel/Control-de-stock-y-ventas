@@ -125,3 +125,15 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: ocultarlos en la pantalla, borrar campos de la respuesta o tener dos serializadores.
 - Elegimos, y por qué: dos serializadores. El de `seller` enumera lo permitido, así que un campo nuevo queda oculto salvo que alguien lo agregue ahí.
 - Qué perdemos con esta elección: hay dos clases para mantener.
+
+**2026-12-31: bloquear las filas en vez de reintentar**
+- Problema: dos ventas a la vez de la última unidad.
+- Opciones: bloquear el producto mientras dura la venta, o guardar una versión y reintentar si cambió.
+- Elegimos, y por qué: bloquear con `select_for_update`, siempre ordenando por `id` para evitar interbloqueos. La segunda venta espera un instante y recibe un error claro.
+- Qué perdemos con esta elección: las ventas del mismo producto pasan de a una. En un comercio chico no se nota.
+
+**2026-12-31: `seller` ve solo nombre y teléfono del cliente**
+- Problema: para vender hay que elegir un cliente, pero sus datos y compras son del dueño.
+- Opciones: mostrarle la ficha completa, solo el nombre o nombre y teléfono.
+- Elegimos, y por qué: nombre y teléfono, que alcanza para distinguir a dos personas con el mismo nombre.
+- Qué perdemos con esta elección: si `seller` se equivoca al cargar un cliente, lo tiene que corregir el dueño.
