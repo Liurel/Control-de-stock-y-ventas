@@ -25,8 +25,7 @@ Paso 5:
 
 Paso 6:
 
-1. ¿Por qué el porcentaje de ganancia del mes no es el promedio de los porcentajes de cada venta?
-2. ¿Por qué el dinero no se maneja con `float`?
+1. ¿Por qué el dinero no se maneja con `float`?
 
 ## Respondidas
 
@@ -89,3 +88,7 @@ Paso 6:
 **Una venta se hizo el 30/11 a las 23:59 en Argentina y la base la guarda como 1/12. ¿En qué mes cuenta y cómo lo resolvemos?**
 
 Cuenta en noviembre, aunque en la base esté guardada como 1/12 02:59 en UTC. Guardar en UTC es correcto porque representa el instante exacto; el error aparece cuando agrupás o filtrás por mes usando la fecha UTC cruda en vez del día calendario local. Lo resolvemos convirtiendo la medianoche argentina a UTC para filtrar (noviembre termina el 1/12 a las 03:00 UTC) y agrupando con la zona horaria de Argentina.
+
+**¿Por qué el porcentaje de ganancia del mes no es el promedio de los porcentajes de cada venta?**
+
+Porque cada venta mueve un monto distinto de dinero. Promediar porcentajes le da el mismo peso a una venta chica que a una grande y distorsiona cuánto se ganó en realidad. Por eso se divide la ganancia total por el costo total. Por ejemplo, una venta con costo 10 y ganancia 10 (100 %) y otra con costo 1000 y ganancia 100 (10 %) promedian 55 %, pero en realidad se ganaron 110 sobre 1010: 10,9 %.
