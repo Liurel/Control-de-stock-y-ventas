@@ -3,9 +3,8 @@ from decimal import Decimal
 from threading import Barrier
 
 import pytest
+from conftest import assert_movements_match_stock
 from django.db import IntegrityError, connection, transaction
-from django.db.models import Sum
-from django.test import Client
 
 from catalog import services
 from catalog.models import Product, StockMovement, Tag
@@ -13,38 +12,6 @@ from catalog.models import Product, StockMovement, Tag
 pytestmark = pytest.mark.django_db
 
 JSON = {"content_type": "application/json"}
-
-
-@pytest.fixture
-def owner_client(owner):
-    client = Client()
-    client.force_login(owner)
-    return client
-
-
-@pytest.fixture
-def seller_client(seller):
-    client = Client()
-    client.force_login(seller)
-    return client
-
-
-@pytest.fixture
-def product(owner):
-    return services.create_product(
-        user=owner,
-        name="Sábana",
-        purchase_price=Decimal("200"),
-        sale_price=Decimal("250"),
-        stock=10,
-        min_stock=2,
-    )
-
-
-def assert_movements_match_stock(product):
-    product.refresh_from_db()
-    total = product.movements.aggregate(total=Sum("quantity"))["total"] or 0
-    assert total == product.stock
 
 
 # Productos

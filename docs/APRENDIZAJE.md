@@ -17,8 +17,12 @@ Paso 2:
 
 Paso 4:
 
-1. Si `services.py` ya controla que el stock no quede negativo, ¿para qué sirve la restricción `CHECK` en la base?
-2. ¿Por qué `seller` tiene su propio serializador en vez de ocultar el costo en la pantalla?
+1. ¿Por qué `seller` tiene su propio serializador en vez de ocultar el costo en la pantalla?
+
+Paso 5:
+
+1. ¿Por qué bloqueamos los productos siempre ordenados por `id`?
+2. ¿Cómo garantizamos que eliminar dos veces la misma venta devuelva el stock una sola vez?
 
 ## Respondidas
 
@@ -61,3 +65,13 @@ Paso 4:
 **¿Qué puede pasar si dos ingresos del mismo producto se cargan a la vez y no bloqueamos la fila?**
 
 Se genera una condición de carrera que suele terminar en una actualización perdida: el stock final puede quedar menor que el real porque una escritura pisa a la otra. Por ejemplo, con stock 10, dos ingresos de 5 leen 10 y los dos guardan 15, cuando tendría que quedar 20. Con `select_for_update`, el segundo espera a que termine el primero, lee 15 y guarda 20.
+
+**Si `services.py` ya controla que el stock no quede negativo, ¿para qué sirve la restricción `CHECK` en la base?**
+
+Sirve como última línea de defensa para que el dato nunca quede inválido. El control del código da un mensaje claro al usuario, pero solo actúa si se pasa por ahí; la base lo impide siempre, aunque haya un error en el código, un script o alguien que entre directo con SQL.
+
+Paso 5:
+
+**Dos personas venden a la vez la última unidad. ¿Qué hace el sistema, paso a paso?**
+
+El sistema serializa las dos transacciones sobre la misma fila del producto: una completa la venta y deja el stock en 0, y la otra se rechaza sin descontar ni dejar registros a medias. Paso a paso: la primera bloquea la fila con `select_for_update`; la segunda espera; la primera guarda y libera el bloqueo; la segunda lee stock 0, recibe el error `insufficient_stock` (409) y su transacción se deshace.

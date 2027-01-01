@@ -111,4 +111,13 @@ class MovementSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = StockMovement
-        fields = ["id", "quantity", "reason", "note", "purchase_price", "user", "created_at"]
+        fields = [
+            "id",
+            "quantity",
+            "reason",
+            "note",
+            "purchase_price",
+            "sale",
+            "user",
+            "created_at",
+        ]

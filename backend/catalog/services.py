@@ -21,13 +21,22 @@ def _lock_product(product_id):
     return get_object_or_404(Product.objects.select_for_update(), pk=product_id, is_active=True)
 
 
-def _change_stock(product, quantity, reason, user, note="", entry=None):
+def change_stock(product, quantity, reason, user, note="", entry=None, sale=None):
+    """El producto tiene que venir bloqueado, salvo que se acabe de crear."""
     if product.stock + quantity < 0:
-        raise InsufficientStock(f"No hay stock suficiente: quedan {product.stock}.")
+        raise InsufficientStock(
+            f"No hay stock suficiente de {product.name}: quedan {product.stock}."
+        )
     product.stock += quantity
     product.save(update_fields=["stock"])
     StockMovement.objects.create(
-        product=product, quantity=quantity, reason=reason, note=note, entry=entry, user=user
+        product=product,
+        quantity=quantity,
+        reason=reason,
+        note=note,
+        entry=entry,
+        sale=sale,
+        user=user,
     )
 
 
@@ -36,7 +45,7 @@ def create_product(*, user, tags=(), stock=0, **fields):
     product = Product.objects.create(**fields)
     product.tags.set(tags)
     if stock:
-        _change_stock(product, stock, Reason.INITIAL, user)
+        change_stock(product, stock, Reason.INITIAL, user)
     return product
 
 
@@ -65,7 +74,7 @@ def register_entry(*, product_id, quantity, purchase_price, user):
     )
     product.purchase_price = purchase_price
     product.save(update_fields=["purchase_price"])
-    _change_stock(product, quantity, Reason.ENTRY, user, entry=entry)
+    change_stock(product, quantity, Reason.ENTRY, user, entry=entry)
     return product
 
 
@@ -75,5 +84,5 @@ def adjust_stock(*, product_id, reason, quantity, user, note=""):
     product = _lock_product(product_id)
     change = quantity - product.stock if reason == Reason.COUNT else -quantity
     if change:  # Un conteo que coincide no cambia el stock ni deja movimiento.
-        _change_stock(product, change, reason, user, note=note)
+        change_stock(product, change, reason, user, note=note)
     return product
