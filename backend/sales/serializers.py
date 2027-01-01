@@ -91,3 +91,5 @@ class SaleWriteSerializer(serializers.Serializer):
 
 class SaleFilterSerializer(serializers.Serializer):
     customer = serializers.IntegerField(required=False)
+    start = serializers.DateField(required=False)
+    end = serializers.DateField(required=False)

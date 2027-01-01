@@ -7,6 +7,7 @@ urlpatterns = [
     path("api/", include("accounts.urls")),
     path("api/", include("catalog.urls")),
     path("api/", include("sales.urls")),
+    path("api/", include("reports.urls")),
 ]
 
 handler404 = "config.errors.not_found"

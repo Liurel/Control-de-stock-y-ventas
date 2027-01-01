@@ -137,3 +137,15 @@ Una entrada por decisión. Las más interesantes pasan al README.
 - Opciones: mostrarle la ficha completa, solo el nombre o nombre y teléfono.
 - Elegimos, y por qué: nombre y teléfono, que alcanza para distinguir a dos personas con el mismo nombre.
 - Qué perdemos con esta elección: si `seller` se equivoca al cargar un cliente, lo tiene que corregir el dueño.
+
+**2026-12-31: las métricas se calculan en el momento**
+- Problema: mostrar totales por período y por grupo.
+- Opciones: guardar totales ya calculados o sumar los renglones en cada consulta.
+- Elegimos, y por qué: sumar en PostgreSQL en cada consulta. No hay totales que se desactualicen al eliminar una venta, y el volumen de un comercio chico lo permite.
+- Qué perdemos con esta elección: con muchísimas ventas sería más lento; ahí convendría agregar un índice por fecha o totales guardados.
+
+**2026-12-31: el dinero viaja como texto en el JSON**
+- Problema: Django REST Framework convierte los `Decimal` sueltos en `float`.
+- Opciones: aceptarlo, convertir cada respuesta a mano o cambiar el conversor de toda la API.
+- Elegimos, y por qué: cambiar el conversor. Una respuesta nueva no puede perder exactitud por un olvido.
+- Qué perdemos con esta elección: el frontend tiene que convertir el texto para mostrarlo o graficarlo.

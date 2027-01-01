@@ -1,10 +1,10 @@
-from decimal import ROUND_HALF_UP, Decimal
-
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.db.models.functions import Lower
+
+from config.numbers import percent
 
 
 class Tag(models.Model):
@@ -71,10 +71,7 @@ class Product(models.Model):
     @property
     def profit_percent(self):
         """Ganancia sobre el precio de compra. Sin costo no hay porcentaje posible."""
-        if not self.purchase_price:
-            return None
-        percent = self.profit * 100 / self.purchase_price
-        return percent.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        return percent(self.profit, self.purchase_price)
 
     @property
     def needs_restock(self):
